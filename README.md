@@ -1,9 +1,10 @@
 
 # ✈️ WanderAI – AI-Powered Smart Travel Agent
 
+![WanderAI Demo](assets/wanderai-demo.gif)
+
 <p align="center">
-  <b>Your Personal AI Travel Companion 🌍</b>
-  <br>
+  <b>Your Personal AI Travel Companion 🌍</b><br>
   Discover. Explore. Experience.
 </p>
 
