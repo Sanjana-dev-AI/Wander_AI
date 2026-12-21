@@ -1,7 +1,7 @@
 
 # ✈️ WanderAI – AI-Powered Smart Travel Agent
 
-![WanderAI Demo](assets/wander.mp4)
+<video src="assets/wander.mp4" autoplay loop muted playsinline controls width="100%"></video>
 
 <p align="center">
   <b>Your Personal AI Travel Companion 🌍</b><br>
