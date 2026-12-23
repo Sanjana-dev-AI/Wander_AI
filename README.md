@@ -96,6 +96,14 @@ WanderAI/
 |---|---|
 | `GROQ_API_KEY` | Groq API authentication key |
 
+## 🚀 Deploy to Render
+
+1. Create a Render Blueprint from this repository; Render will use `render.yaml` to build and run the Streamlit app.
+2. Set `GROQ_API_KEY` in the Render service's environment variables.
+3. In the Render service settings, create a deploy hook. Add its URL to the GitHub repository as the Actions secret `RENDER_DEPLOY_HOOK_URL` (Settings → Secrets and variables → Actions).
+
+After setup, pushes to `main` deploy automatically after the Python syntax check passes. Pull requests and pushes to other branches do not deploy.
+
 ---
 
 ## ⚠️ Disclaimer

@@ -1,4 +1,4 @@
-name: Python CI
+name: Python CI and Render Deploy
 
 on:
   push:
@@ -22,3 +22,18 @@ jobs:
 
       - name: Check Python syntax
         run: python -m compileall -q app.py ui.py
+
+  deploy:
+    needs: syntax-check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render deployment
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "RENDER_DEPLOY_HOOK_URL secret is not configured" >&2
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST "$RENDER_DEPLOY_HOOK_URL"
