@@ -100,9 +100,9 @@ WanderAI/
 
 1. Create a Render Blueprint from this repository; Render will use `render.yaml` to build and run the Streamlit app.
 2. Set `GROQ_API_KEY` in the Render service's environment variables.
-3. Keep automatic deploys enabled for the Render service. No GitHub deploy-hook secret is needed.
+3. Disable automatic deploys in the Render service to avoid duplicate deployments. Create a deploy hook in the service settings and add its URL to the GitHub repository as the Actions secret `RENDER_DEPLOY_HOOK_URL` (Settings → Secrets and variables → Actions).
 
-After setup, pushes to the connected branch deploy automatically through Render. The GitHub Actions workflow runs the Python syntax check separately and does not gate Render deployments.
+After setup, pushes to `main` deploy automatically after the Python syntax check passes. Pull requests do not deploy. You can also deploy manually from the GitHub Actions workflow on `main`.
 
 ---
 
