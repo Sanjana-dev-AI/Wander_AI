@@ -31,7 +31,7 @@ jobs:
     steps:
       - name: Trigger Render deployment
         env:
-          RENDER_DEPLOY_HOOK_URL: ${{ secrets.https://api.render.com/deploy/srv-dclsihivcj2c739rsodg?key=EH-Ol62XwJk }}
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
             echo "RENDER_DEPLOY_HOOK_URL secret is not configured" >&2
