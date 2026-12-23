@@ -158,76 +158,184 @@ header[data-testid="stHeader"] {
 
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    gap: 20px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 18px;
     margin-top: 20px;
 }
 
 .about-panel {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.055));
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid rgba(255,255,255,0.18);
     border-radius: 22px;
-    padding: 28px;
+    padding: 30px;
     box-shadow: 0 16px 45px rgba(0,0,0,0.28);
+    transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+.about-panel::before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    top: -125px;
+    right: -80px;
+    border-radius: 50%;
+    background: rgba(100,244,255,.12);
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+.about-panel:hover {
+    transform: translateY(-4px);
+    border-color: rgba(100,244,255,.42);
+    box-shadow: 0 20px 50px rgba(0,0,0,.32), 0 0 24px rgba(100,244,255,.08);
+}
+
+.about-story {
+    grid-column: span 5;
+}
+
+.about-features {
+    grid-column: span 7;
+}
+
+.about-eyebrow {
+    margin-bottom: 10px;
+    color: #8ceef5;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.about-panel-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 20px;
+    place-items: center;
+    border: 1px solid rgba(100,244,255,.3);
+    border-radius: 15px;
+    background: rgba(0,229,255,.1);
+    font-size: 1.35rem;
 }
 
 .about-panel h3 {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     color: #ffffff;
+    font-size: 1.35rem;
+    line-height: 1.25;
 }
 
 .about-panel p {
+    margin: 0;
     color: #dbe5ff;
-    line-height: 1.65;
+    line-height: 1.75;
+}
+
+.about-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    color: #eafaff;
+    font-size: .9rem;
+}
+
+.about-note span {
+    color: #64f4ff;
+    font-weight: 800;
 }
 
 .feature-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 11px;
     list-style: none;
     padding: 0;
     margin: 14px 0 0;
 }
 
 .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    min-height: 76px;
     padding: 14px;
-    border-radius: 14px;
-    background: rgba(255,255,255,0.075);
-    border: 1px solid rgba(255,255,255,0.14);
-    color: #eef4ff;
-    transition: transform .2s ease, border-color .2s ease;
+    border-radius: 15px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.11);
+    transition: transform .2s ease, background .2s ease, border-color .2s ease;
 }
 
 .feature-list li:hover {
     transform: translateY(-3px);
-    border-color: rgba(100,244,255,.55);
+    background: rgba(100,244,255,.08);
+    border-color: rgba(100,244,255,.4);
+}
+
+.feature-icon {
+    flex: 0 0 auto;
+    font-size: 1.15rem;
+}
+
+.feature-copy {
+    display: grid;
+    gap: 4px;
+}
+
+.feature-copy strong {
+    color: #f5f8ff;
+    font-size: .91rem;
+}
+
+.feature-copy small {
+    color: #c3d0eb;
+    font-size: .78rem;
+    line-height: 1.45;
 }
 
 .about-tech {
     grid-column: 1 / -1;
-    text-align: center;
-    padding-top: 24px;
-    padding-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+}
+
+.about-tech h3 {
+    margin-bottom: 0;
 }
 
 .tech-pills {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     flex-wrap: wrap;
     gap: 9px;
-    margin-top: 16px;
+    margin-top: 0;
 }
 
 .tech-pills span {
-    padding: 8px 14px;
+    padding: 8px 13px;
     border-radius: 999px;
     background: rgba(0,229,255,0.12);
     border: 1px solid rgba(100,244,255,0.35);
     color: #dffcff;
     font-size: 0.86rem;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.tech-pills span:hover {
+    transform: translateY(-2px);
+    background: rgba(0,229,255,.2);
 }
 
 @media (max-width: 768px) {
@@ -235,12 +343,23 @@ header[data-testid="stHeader"] {
         grid-template-columns: 1fr;
     }
 
+    .about-story,
+    .about-features,
+    .about-tech {
+        grid-column: 1;
+    }
+
     .feature-list {
         grid-template-columns: 1fr;
     }
 
     .about-tech {
-        grid-column: auto;
+        display: block;
+    }
+
+    .tech-pills {
+        justify-content: flex-start;
+        margin-top: 16px;
     }
 
     .about-hero {
@@ -1574,27 +1693,60 @@ elif page == "ℹ️ About":
         </section>
 
         <div class="about-grid">
-            <section class="about-panel">
-                <h3>🎯 Why WanderAI</h3>
+            <section class="about-panel about-story">
+                <div class="about-panel-icon" aria-hidden="true">🧭</div>
+                <div class="about-eyebrow">A better way to explore</div>
+                <h3>Travel planning that starts with you.</h3>
                 <p>
-                    Make travel planning simpler, faster, and more personal. WanderAI
-                    helps you explore possibilities and consider useful details without
-                    overwhelming you with information.
+                    Bring your ideas, interests, and budget together. WanderAI helps turn
+                    the “where should I go?” into a trip that feels like yours.
                 </p>
+                <div class="about-note">
+                    <span>01</span>
+                    <span>Find inspiration. Shape your journey.</span>
+                </div>
             </section>
 
-            <section class="about-panel">
-                <h3>✨ Everything for the journey</h3>
+            <section class="about-panel about-features">
+                <div class="about-eyebrow">Your trip, one step at a time</div>
+                <h3>From first idea to a thoughtful itinerary.</h3>
                 <ul class="feature-list">
-                    <li>🤖 Conversational AI guidance</li>
-                    <li>🧭 Personalized trip planning</li>
-                    <li>🔎 Live destination research</li>
-                    <li>🌎 Curated exploration ideas</li>
+                    <li>
+                        <span class="feature-icon" aria-hidden="true">🤖</span>
+                        <span class="feature-copy">
+                            <strong>Ask your travel guide</strong>
+                            <small>Get ideas shaped around your questions.</small>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="feature-icon" aria-hidden="true">🗺️</span>
+                        <span class="feature-copy">
+                            <strong>Plan your days</strong>
+                            <small>Build a personal, practical itinerary.</small>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="feature-icon" aria-hidden="true">🔎</span>
+                        <span class="feature-copy">
+                            <strong>Explore destinations</strong>
+                            <small>Research places and things to do.</small>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="feature-icon" aria-hidden="true">💸</span>
+                        <span class="feature-copy">
+                            <strong>Think about your budget</strong>
+                            <small>Compare options before you decide.</small>
+                        </span>
+                    </li>
                 </ul>
             </section>
 
             <section class="about-panel about-tech">
-                <h3>🛠 Thoughtfully built with</h3>
+                <div>
+                    <div class="about-eyebrow">The tools behind the journey</div>
+                    <h3>Thoughtfully built with</h3>
+                </div>
                 <div class="tech-pills">
                     <span>Python</span>
                     <span>Streamlit</span>
