@@ -1681,7 +1681,7 @@ elif page == "🌎 Destinations":
 
 elif page == "ℹ️ About":
 
-    st.markdown(dedent("""
+    st.html(dedent("""
     <div class="about-wrap">
         <section class="glass-card about-hero">
             <div class="about-kicker">Explore with confidence</div>
@@ -1758,7 +1758,7 @@ elif page == "ℹ️ About":
             </section>
         </div>
     </div>
-    """), unsafe_allow_html=True)
+    """))
 
 
 # ---------------- FOOTER ----------------
