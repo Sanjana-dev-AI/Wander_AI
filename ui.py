@@ -1679,94 +1679,306 @@ elif page == "🌎 Destinations":
 
 # ---------------- ABOUT ----------------
 
+# ---------------- POWERFUL ABOUT PAGE ----------------
+
 elif page == "ℹ️ About":
 
-    st.html(dedent("""
-    <div class="about-wrap">
-        <section class="glass-card about-hero">
-            <div class="about-kicker">Explore with confidence</div>
-            <h2>Meet your intelligent travel partner.</h2>
-            <p>
-                WanderAI brings destination discovery, trip planning, and AI-powered
-                travel guidance together in one friendly experience—helping you move
-                from inspiration to a practical plan.
-            </p>
-        </section>
+    st.markdown("""
+    <style>
+    .about-hero-new {
+        padding: 55px 35px;
+        border-radius: 25px;
+        text-align: center;
+        background: linear-gradient(
+            120deg,
+            rgba(15, 25, 65, .95),
+            rgba(75, 30, 120, .85),
+            rgba(0, 120, 150, .8)
+        );
+        border: 1px solid rgba(255,255,255,.25);
+        box-shadow: 0 15px 45px rgba(0,0,0,.3);
+    }
 
-        <div class="about-grid">
-            <section class="about-panel about-story">
-                <div class="about-panel-icon" aria-hidden="true">🧭</div>
-                <div class="about-eyebrow">A better way to explore</div>
-                <h3>Travel planning that starts with you.</h3>
-                <p>
-                    Bring your ideas, interests, and budget together. WanderAI helps turn
-                    the “where should I go?” into a trip that feels like yours.
-                </p>
-                <div class="about-note">
-                    <span>01</span>
-                    <span>Find inspiration. Shape your journey.</span>
-                </div>
-            </section>
+    .about-hero-new h1 {
+        font-size: clamp(35px, 5vw, 65px);
+        font-weight: 900;
+        background: linear-gradient(
+            90deg, #00eaff, #ff75df, #ffffff
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
 
-            <section class="about-panel about-features">
-                <div class="about-eyebrow">Your trip, one step at a time</div>
-                <h3>From first idea to a thoughtful itinerary.</h3>
-                <ul class="feature-list">
-                    <li>
-                        <span class="feature-icon" aria-hidden="true">🤖</span>
-                        <span class="feature-copy">
-                            <strong>Ask your travel guide</strong>
-                            <small>Get ideas shaped around your questions.</small>
-                        </span>
-                    </li>
-                    <li>
-                        <span class="feature-icon" aria-hidden="true">🗺️</span>
-                        <span class="feature-copy">
-                            <strong>Plan your days</strong>
-                            <small>Build a personal, practical itinerary.</small>
-                        </span>
-                    </li>
-                    <li>
-                        <span class="feature-icon" aria-hidden="true">🔎</span>
-                        <span class="feature-copy">
-                            <strong>Explore destinations</strong>
-                            <small>Research places and things to do.</small>
-                        </span>
-                    </li>
-                    <li>
-                        <span class="feature-icon" aria-hidden="true">💸</span>
-                        <span class="feature-copy">
-                            <strong>Think about your budget</strong>
-                            <small>Compare options before you decide.</small>
-                        </span>
-                    </li>
-                </ul>
-            </section>
+    .about-hero-new p {
+        color: #e0eaff;
+        font-size: 18px;
+        line-height: 1.8;
+    }
 
-            <section class="about-panel about-tech">
-                <div>
-                    <div class="about-eyebrow">The tools behind the journey</div>
-                    <h3>Thoughtfully built with</h3>
-                </div>
-                <div class="tech-pills">
-                    <span>Python</span>
-                    <span>Streamlit</span>
-                    <span>Agno</span>
-                    <span>Groq</span>
-                    <span>DuckDuckGo</span>
-                </div>
-            </section>
-        </div>
+    .about-card-new {
+        padding: 25px;
+        min-height: 190px;
+        border-radius: 20px;
+        background: rgba(255,255,255,.09);
+        border: 1px solid rgba(255,255,255,.2);
+        transition: .35s ease;
+        margin-bottom: 15px;
+    }
+
+    .about-card-new:hover {
+        transform: translateY(-8px);
+        border-color: #00eaff;
+        box-shadow: 0 0 25px rgba(0,234,255,.25);
+    }
+
+    .about-card-new h3 {
+        color: #8df5ff;
+    }
+
+    .about-card-new p {
+        color: #d9e5ff;
+        line-height: 1.7;
+    }
+
+    .tech-pill {
+        display: inline-block;
+        padding: 11px 19px;
+        margin: 7px;
+        border-radius: 30px;
+        color: white;
+        background: linear-gradient(120deg,#6028a8,#087fae);
+        border: 1px solid rgba(255,255,255,.3);
+        transition: .3s;
+    }
+
+    .tech-pill:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 15px #00eaff;
+    }
+
+    .about-section-heading {
+        color: white;
+        font-size: 29px;
+        font-weight: 800;
+        margin-top: 35px;
+        margin-bottom: 20px;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+    # HERO SECTION
+    st.markdown("""
+    <div class="about-hero-new">
+        <div style="font-size:55px;">✈️ 🌍</div>
+        <h1>Discover the World with WanderAI</h1>
+        <p>
+            Your intelligent AI-powered travel companion.
+            Explore destinations, discover experiences,
+            and create personalized travel journeys.
+        </p>
+        <p>
+            ✨ Discover More • Explore More • Travel Smarter
+        </p>
     </div>
-    """))
+    """, unsafe_allow_html=True)
+
+    st.write("")
+
+    # PROJECT OVERVIEW
+    st.markdown(
+        '<div class="about-section-heading">🌟 About Our Project</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown("""
+    WanderAI is an AI-powered smart travel assistant designed
+    to simplify the way people discover and plan their journeys.
+
+    It combines artificial intelligence, web search and
+    interactive interfaces to help users explore destinations,
+    generate travel itineraries and understand travel options.
+
+    Whether you are planning a solo adventure, a family vacation
+    or a relaxing getaway, WanderAI helps you organize your ideas
+    into a structured travel plan.
+    """)
+
+    st.write("")
+
+    # PROJECT METRICS
+    st.markdown(
+        '<div class="about-section-heading">📊 Project Overview</div>',
+        unsafe_allow_html=True
+    )
+
+    m1, m2, m3, m4 = st.columns(4)
+
+    with m1:
+        st.metric("AI Assistant", "Active", "Groq + Agno")
+
+    with m2:
+        st.metric("Navigation", "5", "Application Pages")
+
+    with m3:
+        st.metric("Chat History", "SQLite", "Local Database")
+
+    with m4:
+        st.metric("Web Search", "Enabled", "DuckDuckGo")
+
+    # MISSION AND VISION
+    st.markdown(
+        '<div class="about-section-heading">🎯 Our Mission & Vision</div>',
+        unsafe_allow_html=True
+    )
+
+    c1, c2 = st.columns(2)
+
+    with c1:
+        st.markdown("""
+        <div class="about-card-new">
+            <h3>🎯 Our Mission</h3>
+            <p>
+                To make travel planning easier, smarter and
+                more accessible through AI-powered assistance
+                and personalized recommendations.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with c2:
+        st.markdown("""
+        <div class="about-card-new">
+            <h3>🚀 Our Vision</h3>
+            <p>
+                To create a smarter travel experience where
+                technology helps people discover new places
+                and plan meaningful journeys.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    # FEATURES
+    st.markdown(
+        '<div class="about-section-heading">💎 Powerful Features</div>',
+        unsafe_allow_html=True
+    )
+
+    features = [
+        ("🤖", "AI Travel Assistant",
+         "Ask travel questions and receive AI-generated guidance."),
+
+        ("🧭", "Smart Trip Planner",
+         "Generate day-wise itineraries using destination, budget and preferences."),
+
+        ("🌎", "Destination Explorer",
+         "Discover popular destinations and explore travel ideas."),
+
+        ("🔎", "Web Search Integration",
+         "Use DuckDuckGo tools to research travel-related information."),
+
+        ("💬", "Conversation History",
+         "Save, revisit, rename and delete conversations using SQLite."),
+
+        ("💰", "Budget Planning",
+         "Include budget and traveller information when generating trip plans."),
+
+        ("🎨", "Interactive UI",
+         "Explore animated backgrounds, glass cards and responsive layouts."),
+
+        ("🌍", "Travel Preferences",
+         "Choose travel styles and preferred currencies.")
+    ]
+
+    cols = st.columns(2)
+
+    for i, (icon, title, description) in enumerate(features):
+
+        with cols[i % 2]:
+            st.markdown(f"""
+            <div class="about-card-new">
+                <h2>{icon}</h2>
+                <h3>{title}</h3>
+                <p>{description}</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+    # HOW IT WORKS
+    st.markdown(
+        '<div class="about-section-heading">⚙️ How WanderAI Works</div>',
+        unsafe_allow_html=True
+    )
+
+    steps = [
+        ("01", "User Input", "Enter your travel questions or trip details."),
+        ("02", "AI Processing", "Agno connects your request with the Groq model."),
+        ("03", "Research", "DuckDuckGo tools support web-based research."),
+        ("04", "AI Response", "The assistant generates a structured response."),
+        ("05", "Save History", "Conversation messages are stored in SQLite.")
+    ]
+
+    for number, title, description in steps:
+        with st.container(border=True):
+            c1, c2 = st.columns([1, 8])
+
+            with c1:
+                st.markdown(f"## 🔹 {number}")
+
+            with c2:
+                st.markdown(f"### {title}")
+                st.write(description)
+
+    # TECHNOLOGY STACK
+    st.markdown(
+        '<div class="about-section-heading">💻 Technology Stack</div>',
+        unsafe_allow_html=True
+    )
+
+    technologies = [
+        "Python", "Streamlit", "Agno",
+        "Groq AI", "DuckDuckGo",
+        "SQLite", "HTML5", "CSS3"
+    ]
+
+    st.markdown(
+        "".join(
+            f'<span class="tech-pill">{tech}</span>'
+            for tech in technologies
+        ),
+        unsafe_allow_html=True
+    )
+
+    # WHY WANDER AI
+    st.markdown(
+        '<div class="about-section-heading">💜 Why Choose WanderAI?</div>',
+        unsafe_allow_html=True
+    )
+
+    with st.container(border=True):
+        st.markdown("""
+        - AI-powered travel assistance.
+        - Personalized trip planning inputs.
+        - Interactive and responsive interface.
+        - Organized conversation history.
+        - Destination discovery and research.
+        - Budget-conscious itinerary generation.
+        """)
+
+    st.info(
+        "WanderAI provides AI-generated travel guidance. "
+        "Always verify current prices, bookings, schedules "
+        "and travel requirements with official providers."
+    )
+
+    # FINAL CTA
+    st.markdown("""
+    <div class="about-hero-new">
+        <h1>Ready for Your Next Adventure?</h1>
+        <p>
+            Your next journey begins with an idea.
+            Let WanderAI help you explore it.
+        </p>
+        <div style="font-size:35px;">🌍 ✈️ 🏔️ 🏝️</div>
+    </div>
+    """, unsafe_allow_html=True)
 
 
-# ---------------- FOOTER ----------------
-
-st.markdown("""
-<div class="footer">
-    ✈️ WanderAI | Explore More, Worry Less 🌍
-    <br>
-    Built with ❤️ using Python + Agno + Groq + Streamlit
-</div>
-""", unsafe_allow_html=True)
