@@ -5,6 +5,7 @@ import re
 import json
 from datetime import datetime
 from pathlib import Path
+from textwrap import dedent
 import streamlit.components.v1 as components
 from dotenv import load_dotenv
 
@@ -1680,7 +1681,7 @@ elif page == "🌎 Destinations":
 
 elif page == "ℹ️ About":
 
-    st.markdown("""
+    st.markdown(dedent("""
     <div class="about-wrap">
         <section class="glass-card about-hero">
             <div class="about-kicker">Explore with confidence</div>
@@ -1757,7 +1758,7 @@ elif page == "ℹ️ About":
             </section>
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """), unsafe_allow_html=True)
 
 
 # ---------------- FOOTER ----------------
